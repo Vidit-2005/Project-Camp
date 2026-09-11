@@ -1,0 +1,29 @@
+{
+  "name": "project-camp",
+  "version": "1.0.0",
+  "description": "Project Managment Application",
+  "keywords": [
+    "backend",
+    "Api",
+    "creation"
+  ],
+  "homepage": "https://github.com/Vidit-2005/Project-Camp#readme",
+  "bugs": {
+    "url": "https://github.com/Vidit-2005/Project-Camp/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Vidit-2005/Project-Camp.git"
+  },
+  "license": "ISC",
+  "author": "Vidit Saran Agarwal",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "node index.js"
+  },
+  "dependencies": {
+    "prettier": "^3.9.6"
+  }
+}
