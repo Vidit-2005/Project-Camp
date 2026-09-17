@@ -1,6 +1,7 @@
 import express from "express"
 import cors from "cors"
 import healthCheckRouter from "./routes/healthcheck.js"
+import authrouter from "../src/routes/auth.routes.js"
 
 export const app = express();
 
@@ -17,6 +18,8 @@ app.use(express.urlencoded({
 app.use(express.static("public"))
 
 app.use("/api/v1/healthcheck", healthCheckRouter)
+app.use("/api/v1/auth", authrouter)
+
 // cors config
 
 app.use(cors({

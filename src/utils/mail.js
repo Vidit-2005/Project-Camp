@@ -1,0 +1,74 @@
+import mailgen from "mailgen";
+import nodemailer from "nodemailer";
+
+const sendEmail = async (options) => {
+    const mailGenerator = new mailgen({
+        theme: "salted",
+        product: {
+            name: "Project Manager",
+            link: "https://projectmanager.com"
+        }
+    })
+    const emailText = mailGenerator.generatePlaintext(options.mailgenContent)
+    const emailhtml = mailGenerator.generate(options.mailgenContent)
+
+    const transporter = nodemailer.createTransport({
+        host: process.env.MAILTRAP_SMTP_HOST,
+        port: process.env.MAILTRAP_SMTP_PORT,
+        auth: {
+            user: process.env.MAILTRAP_SMTP_USER,
+            pass: process.env.MAILTRAP_SMTP_PASS
+        }
+    })
+
+    const mail = {
+        from: "mail.projectmanager@example.com",
+        to: options.email,
+        subject: options.subject,
+        text: emailText,
+        html: emailhtml
+    }
+    try {
+        await transporter.sendMail(mail)
+    }
+    catch (error) {
+        console.error(error)
+    }
+}
+
+const mailVerification = (username, url) => {
+    return {
+        body: {
+            name: username,
+            intro: "Welcome to our App! we're exicted to have you on border",
+            action: {
+                instruction: "Please click the below button to verify your mail",
+                button: {
+                    color: "#8d4541",
+                    text: "Click to Verify",
+                    link: url
+                }
+            },
+            outro: "Need help or Questions? just reply to this mail, we'd love to help"
+        }
+    }
+}
+const forgertPassword = (username, url) => {
+    return {
+        body: {
+            name: username,
+            intro: "You have requested to reset the password of your account",
+            action: {
+                instruction: "To reset the password click on the following button",
+                button: {
+                    color: "#8d4541",
+                    text: "Change Password",
+                    link: url
+                }
+            },
+            outro: "Need help or Questions? just reply to this mail, we'd love to help"
+        }
+    }
+}
+
+export { mailVerification, forgertPassword, sendEmail }
