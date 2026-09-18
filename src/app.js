@@ -2,6 +2,7 @@ import express from "express"
 import cors from "cors"
 import healthCheckRouter from "./routes/healthcheck.js"
 import authrouter from "../src/routes/auth.routes.js"
+import cookieParser from "cookie-parser"
 
 export const app = express();
 
@@ -14,6 +15,7 @@ app.use(express.urlencoded({
     extended: true,
     limit: "16kb"
 }))
+app.use(cookieParser())
 
 app.use(express.static("public"))
 

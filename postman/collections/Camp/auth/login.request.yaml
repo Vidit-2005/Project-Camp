@@ -1,0 +1,13 @@
+$kind: http-request
+url: http://localhost:3000/api/v1/auth/login
+method: POST
+headers:
+  Authorization: ""
+body:
+  type: json
+  content: |-
+    {
+        "username":"motaaa",
+        "password": "motaa123"
+    }
+order: 3145862460971339
