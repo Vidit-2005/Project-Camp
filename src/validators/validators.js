@@ -32,5 +32,21 @@ const loginUserValidator = () => {
         body("password").notEmpty().withMessage("Password is required")
     ]
 }
+const changePasswordValidator = () => {
+    return [
+        body("oldPassword").notEmpty().withMessage("Password is required"),
+        body("newPassword").notEmpty().withMessage("Password is required"),
+    ]
+}
+const resetPasswordValidator = () => {
+    return [
+        body("newPassword").notEmpty().withMessage("New Password is required"),
+    ]
+}
+const forgotPasswordValidator = () => {
+    return [
+        body("email").notEmpty().withMessage("Email is required").isEmail().withMessage("Email is Invalid"),
+    ]
+}
 
-export { userRegistorValidator, loginUserValidator }
+export { userRegistorValidator, loginUserValidator, changePasswordValidator, resetPasswordValidator, forgotPasswordValidator }

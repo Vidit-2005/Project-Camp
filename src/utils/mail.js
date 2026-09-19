@@ -53,7 +53,7 @@ const mailVerification = (username, url) => {
         }
     }
 }
-const forgertPassword = (username, url) => {
+const forgortPassword = (username, url) => {
     return {
         body: {
             name: username,
@@ -71,4 +71,4 @@ const forgertPassword = (username, url) => {
     }
 }
 
-export { mailVerification, forgertPassword, sendEmail }
+export { mailVerification, forgortPassword, sendEmail }

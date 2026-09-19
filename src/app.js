@@ -15,6 +15,12 @@ app.use(express.urlencoded({
     extended: true,
     limit: "16kb"
 }))
+app.use(cors({
+    origin: process.env.CORS_ORIGIN?.split(",") || "http://localhost:5173",
+    credentials: true,
+    methods: ["PUT", "POST", "DELETE", "GET", "PATCH"],
+    allowedHeaders: ["Content-Type", "Authorization"]
+}))
 app.use(cookieParser())
 
 app.use(express.static("public"))
@@ -24,12 +30,6 @@ app.use("/api/v1/auth", authrouter)
 
 // cors config
 
-app.use(cors({
-    origin: process.env.CORS_ORIGIN?.split(",") || "http://localhost:5173",
-    credentials: true,
-    methods: ["PUT", "POST", "DELETE", "GET", "PATCH"],
-    allowedHeaders: ["Content-Type", "Authorization"]
-}))
 
 app.get("/", (req, res) => {
     res.send("Hello");
