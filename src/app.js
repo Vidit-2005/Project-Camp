@@ -1,7 +1,7 @@
 import express from "express"
 import cors from "cors"
 import healthCheckRouter from "./routes/healthcheck.js"
-import authrouter from "../src/routes/auth.routes.js"
+import authRouter from "./routes/auth.routes.js"
 import cookieParser from "cookie-parser"
 
 export const app = express();
@@ -26,7 +26,7 @@ app.use(cookieParser())
 app.use(express.static("public"))
 
 app.use("/api/v1/healthcheck", healthCheckRouter)
-app.use("/api/v1/auth", authrouter)
+app.use("/api/v1/auth", authRouter)
 
 // cors config
 

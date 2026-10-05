@@ -40,7 +40,7 @@ const mailVerification = (username, url) => {
     return {
         body: {
             name: username,
-            intro: "Welcome to our App! we're exicted to have you on border",
+            intro: "Welcome to our App! We're excited to have you on board",
             action: {
                 instruction: "Please click the below button to verify your mail",
                 button: {
@@ -70,5 +70,6 @@ const forgortPassword = (username, url) => {
         }
     }
 }
+const forgotPassword = forgortPassword;
 
-export { mailVerification, forgortPassword, sendEmail }
+export { mailVerification, forgotPassword, forgortPassword, sendEmail }

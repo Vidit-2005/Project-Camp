@@ -1,6 +1,6 @@
 import { body } from "express-validator";
 
-const userRegistorValidator = () => {
+const userRegisterValidator = () => {
     return [
         body("email")
             .trim()
@@ -24,6 +24,7 @@ const userRegistorValidator = () => {
             .trim()
     ]
 }
+const userRegistorValidator = userRegisterValidator;
 
 const loginUserValidator = () => {
     return [
@@ -49,4 +50,4 @@ const forgotPasswordValidator = () => {
     ]
 }
 
-export { userRegistorValidator, loginUserValidator, changePasswordValidator, resetPasswordValidator, forgotPasswordValidator }
+export { userRegisterValidator, userRegistorValidator, loginUserValidator, changePasswordValidator, resetPasswordValidator, forgotPasswordValidator }

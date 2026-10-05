@@ -8,5 +8,5 @@ export const validate = (req, res, next) => {
     }
     const extractedErrors = []
     errors.array().map((err) => extractedErrors.push({ [err.path]: err.msg }))
-    throw new ApiError(422, "Recieved Data is not valid", extractedErrors)
+    throw new ApiError(422, "Received Data is not valid", extractedErrors)
 }

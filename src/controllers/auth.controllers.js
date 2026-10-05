@@ -2,7 +2,7 @@ import { User } from "../models/user.model.js";
 import { ApiError } from "../utils/api-error.js"
 import { ApiResponse } from "../utils/api-response.js"
 import { asyncHandler } from "../utils/async-handler.js"
-import { mailVerification, sendEmail, forgortPassword } from "../utils/mail.js"
+import { mailVerification, sendEmail, forgotPassword as forgotPasswordMail, forgortPassword } from "../utils/mail.js"
 import jwt from "jsonwebtoken";
 import crypto from "crypto"
 
@@ -55,9 +55,9 @@ const registerUser = asyncHandler(async (req, res) => {
         throw new ApiError(500, "Something went Wrong!!!")
     }
     return res.status(201).json(new ApiResponse(
-        200,
+        201,
         { user: createdUser },
-        "User registered Successfuly and verification email has been send on you email")
+        "User registered successfully and verification email has been sent to your email")
     )
 })
 
@@ -102,7 +102,7 @@ const login = asyncHandler(async (req, res) => {
                     accessToken,
                     refreshToken
                 },
-                "User logged in sccessfully"
+                "User logged in successfully"
             )
         )
 })
@@ -164,7 +164,7 @@ const verifyEmail = asyncHandler(async (req, res) => {
     ))
 })
 
-const resentEmailVerification = asyncHandler(async (req, res) => {
+const resendEmailVerification = asyncHandler(async (req, res) => {
     const user = await User.findById(req.user?._id)
     if (!user) {
         throw new ApiError(404, "User does not exist")
@@ -187,9 +187,10 @@ const resentEmailVerification = asyncHandler(async (req, res) => {
         mailgenContent: mailVerification(user.username, `${req.protocol}://${req.get("host")}/api/v1/auth/verify-email/${unHashedToken}`),
     })
 
-    return res.status(200).json(new ApiResponse(200, {}, "Mail has been sent to the registred email"))
+    return res.status(200).json(new ApiResponse(200, {}, "Mail has been sent to the registered email"))
 
 })
+const resentEmailVerification = resendEmailVerification;
 
 const refreshAccessToken = asyncHandler(async (req, res) => {
     const incomingRefreshToken = req.cookies.refreshToken || req.body.refreshToken
@@ -213,7 +214,7 @@ const refreshAccessToken = asyncHandler(async (req, res) => {
 
         user.refreshToken = refreshToken
         await user.save()
-        return res.status(200).cookie("accessToken", accessToken, option).cookie("refreshToken", refreshToken, option).json(new ApiResponse(200, { accessToken, refreshToken }, "Access Token Refresed"))
+        return res.status(200).cookie("accessToken", accessToken, option).cookie("refreshToken", refreshToken, option).json(new ApiResponse(200, { accessToken, refreshToken }, "Access Token Refreshed"))
 
     } catch (error) {
         throw new ApiError(401, "Invalid refresh Token")
@@ -237,9 +238,9 @@ const forgotPassword = asyncHandler(async (req, res) => {
     await sendEmail({
         email: user?.email,
         subject: "Reset your password",
-        mailgenContent: forgortPassword(user.username, `${process.env.FORGOT_PASSWORD_REDIRECT}/${unHashedToken}`),
+        mailgenContent: (forgotPasswordMail || forgortPassword)(user.username, `${process.env.FORGOT_PASSWORD_REDIRECT}/${unHashedToken}`),
     })
-    return res.status(200).json(new ApiResponse(200, {}, "Password resent mail has been sent"))
+    return res.status(200).json(new ApiResponse(200, {}, "Password reset mail has been sent"))
 })
 
 const resetForgotPassword = asyncHandler(async (req, res) => {
@@ -251,13 +252,13 @@ const resetForgotPassword = asyncHandler(async (req, res) => {
         forgotPasswordExpire: { $gt: Date.now() }
     })
     if (!user) {
-        throw new ApiError(489, "Token is Invalid or Expired")
+        throw new ApiError(400, "Token is Invalid or Expired")
     }
 
     user.forgotPasswordToken = undefined
     user.forgotPasswordExpire = undefined
     user.password = newPassword
-    await user.save()
+    await user.save({ validateBeforeSave: false })
 
     return res.status(200).json(new ApiResponse(200, {}, "Password reset successfully"))
 })
@@ -271,7 +272,7 @@ const changePassword = asyncHandler(async (req, res) => {
     }
     user.password = newPassword;
     await user.save()
-    return res.status(200).json(new ApiResponse(200, {}, "Password changes successfully"))
+    return res.status(200).json(new ApiResponse(200, {}, "Password changed successfully"))
 })
 
-export { registerUser, login, logout, getCurrentUser, verifyEmail, resentEmailVerification, refreshAccessToken, forgotPassword, resetForgotPassword, changePassword }
+export { registerUser, login, logout, getCurrentUser, verifyEmail, resendEmailVerification, resentEmailVerification, refreshAccessToken, forgotPassword, resetForgotPassword, changePassword }
