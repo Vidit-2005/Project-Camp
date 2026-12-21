@@ -29,7 +29,7 @@ const taskSchema = new Schema({
         type: [{
             url: String,
             mimetype: String,
-            size: Numberß
+            size: Number
         }],
         default: []
     }

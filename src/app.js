@@ -1,8 +1,10 @@
 import express from "express"
 import cors from "cors"
 import healthCheckRouter from "./routes/healthcheck.js"
+import projectRouter from "./routes/project.routes.js"
 import authRouter from "./routes/auth.routes.js"
 import cookieParser from "cookie-parser"
+import { ApiError } from "./utils/api-error.js"
 
 export const app = express();
 
@@ -27,6 +29,7 @@ app.use(express.static("public"))
 
 app.use("/api/v1/healthcheck", healthCheckRouter)
 app.use("/api/v1/auth", authRouter)
+app.use("/api/v1/projects", projectRouter)
 
 // cors config
 
@@ -35,6 +38,27 @@ app.get("/", (req, res) => {
     res.send("Hello");
 })
 
-
+app.use((err, req, res, next) => {
+    if (res.headersSent) {
+        return next(err);
+    }
+    if (err instanceof ApiError) {
+        return res.status(err.statuscode).json({
+            statuscode: err.statuscode,
+            data: err.data,
+            message: err.message,
+            success: err.success,
+            error: err.error,
+        });
+    }
+    const statusCode = err.statusCode || err.status || 500;
+    return res.status(statusCode).json({
+        statuscode: statusCode,
+        data: null,
+        message: err.message || "Internal Server Error",
+        success: false,
+        error: [],
+    });
+});
 
 export default app;
