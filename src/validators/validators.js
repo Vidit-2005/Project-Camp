@@ -141,9 +141,29 @@ const updateSubTaskValidator = () => {
     ];
 };
 
+const createNoteValidator = () => {
+    return [
+        body("content")
+            .trim()
+            .notEmpty()
+            .withMessage("Content is required"),
+    ];
+};
+
+const updateNoteValidator = () => {
+    return [
+        body("content")
+            .trim()
+            .notEmpty()
+            .withMessage("Content cannot be empty"),
+    ];
+};
+
 export {
     userRegisterValidator, userRegistorValidator, loginUserValidator, changePasswordValidator, resetPasswordValidator, forgotPasswordValidator, createProjectValidator, addMemberToProjectValidator, createTaskValidator,
     updateTaskValidator,
     createSubTaskValidator,
     updateSubTaskValidator,
+    createNoteValidator,
+    updateNoteValidator,
 }

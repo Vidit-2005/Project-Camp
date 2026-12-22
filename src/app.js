@@ -6,6 +6,7 @@ import authRouter from "./routes/auth.routes.js"
 import cookieParser from "cookie-parser"
 import { ApiError } from "./utils/api-error.js"
 import taskRouter from "./routes/task.routes.js"
+import noteRouter from "./routes/notes.routes.js"
 
 export const app = express();
 
@@ -32,6 +33,7 @@ app.use("/api/v1/healthcheck", healthCheckRouter)
 app.use("/api/v1/auth", authRouter)
 app.use("/api/v1/projects", projectRouter)
 app.use("/api/v1/tasks", taskRouter)
+app.use("/api/v1/notes", noteRouter)
 
 // cors config
 
