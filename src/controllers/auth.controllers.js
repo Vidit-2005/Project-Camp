@@ -21,7 +21,7 @@ const generateAccessandRefreshToken = async (user) => {
 }
 
 const registerUser = asyncHandler(async (req, res) => {
-    const { email, username, password, role } = req.body
+    const { email, username, password, fullname } = req.body
     const existingUser = await User.findOne({
         $or: [{ email }, { username }]
     })
@@ -33,6 +33,7 @@ const registerUser = asyncHandler(async (req, res) => {
         email: email,
         username: username,
         password: password,
+        fullname: fullname,
         isEmailVerified: false
     })
 
@@ -87,7 +88,7 @@ const login = asyncHandler(async (req, res) => {
 
     const option = {
         httpOnly: true,
-        secure: true
+        secure: process.env.NODE_ENV === "production"
     }
 
     return res
@@ -122,7 +123,7 @@ const logout = asyncHandler(async (req, res) => {
 
     const option = {
         httpOnly: true,
-        secure: true
+        secure: process.env.NODE_ENV === "production"
     }
 
     return res.status(200).clearCookie("accessToken", option).clearCookie("refreshToken", option).json(new ApiResponse(200, {}, "User logged out"))
@@ -208,12 +209,10 @@ const refreshAccessToken = asyncHandler(async (req, res) => {
         }
         const option = {
             httpOnly: true,
-            secure: true
+            secure: process.env.NODE_ENV === "production"
         }
         const { accessToken, refreshToken } = await generateAccessandRefreshToken(user)
 
-        user.refreshToken = refreshToken
-        await user.save()
         return res.status(200).cookie("accessToken", accessToken, option).cookie("refreshToken", refreshToken, option).json(new ApiResponse(200, { accessToken, refreshToken }, "Access Token Refreshed"))
 
     } catch (error) {

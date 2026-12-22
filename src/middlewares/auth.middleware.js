@@ -3,7 +3,7 @@ import { asyncHandler } from "../utils/async-handler.js"
 import { ApiError } from "../utils/api-error.js"
 import jwt from "jsonwebtoken"
 import { ProjectMember } from "../models/projectmember.model.js"
-import mongoose, { mongo } from "mongoose"
+import mongoose from "mongoose"
 
 
 export const verifyJwt = asyncHandler(async (req, res, next) => {
@@ -33,6 +33,9 @@ export const validateProjectPermission = (role = []) => {
 
         if (!projectId) {
             throw new ApiError(404, "Project id missing")
+        }
+        if (!mongoose.Types.ObjectId.isValid(projectId)) {
+            throw new ApiError(400, "Invalid project id")
         }
         const project = await ProjectMember.findOne({
             project: new mongoose.Types.ObjectId(projectId),

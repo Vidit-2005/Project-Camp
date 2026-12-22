@@ -12,7 +12,7 @@ const getNote = asyncHandler(async (req, res) => {
     }
     const note = await ProjectNote.find({ project: projectId }).populate("createdBy", "avatar username fullname");
 
-    return res.status(200).json(new ApiResponse(200, notes, "Note fetched SuccessFully"))
+    return res.status(200).json(new ApiResponse(200, note, "Note fetched SuccessFully"))
 })
 
 const getNoteById = asyncHandler(async (req, res) => {

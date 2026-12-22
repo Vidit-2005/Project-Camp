@@ -1,6 +1,5 @@
 import mongoose, { Schema } from "mongoose";
 
-import { TaskStatusEnum, AvailableTaskStatus } from "../utils/constants.js"
 const subTaskSchema = new Schema({
     title: {
         type: String,

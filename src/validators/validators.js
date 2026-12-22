@@ -60,6 +60,28 @@ const createProjectValidator = () => {
     ]
 }
 
+const updateProjectValidator = () => {
+    return [
+        body("name")
+            .optional()
+            .trim()
+            .notEmpty()
+            .withMessage("Name Can not be empty"),
+        body("description")
+            .optional()
+    ]
+}
+
+const updateMemberRoleValidator = () => {
+    return [
+        body("newRole")
+            .notEmpty()
+            .withMessage("Role is Required")
+            .isIn(AvailableUserRole)
+            .withMessage("Invalid Role")
+    ]
+}
+
 const addMemberToProjectValidator = () => {
     return [
         body("email")
@@ -160,7 +182,7 @@ const updateNoteValidator = () => {
 };
 
 export {
-    userRegisterValidator, userRegistorValidator, loginUserValidator, changePasswordValidator, resetPasswordValidator, forgotPasswordValidator, createProjectValidator, addMemberToProjectValidator, createTaskValidator,
+    userRegisterValidator, userRegistorValidator, loginUserValidator, changePasswordValidator, resetPasswordValidator, forgotPasswordValidator, createProjectValidator, updateProjectValidator, addMemberToProjectValidator, updateMemberRoleValidator, createTaskValidator,
     updateTaskValidator,
     createSubTaskValidator,
     updateSubTaskValidator,

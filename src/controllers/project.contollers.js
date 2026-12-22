@@ -4,7 +4,6 @@ import { ProjectMember } from "../models/projectmember.model.js";
 import { ApiError } from "../utils/api-error.js"
 import { ApiResponse } from "../utils/api-response.js"
 import { asyncHandler } from "../utils/async-handler.js"
-import { mailVerification, sendEmail, forgotPassword as forgotPasswordMail } from "../utils/mail.js"
 import mongoose from "mongoose";
 import { AvailableUserRole, userRoleEnum } from "../utils/constants.js";
 
