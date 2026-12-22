@@ -1,5 +1,5 @@
 import { body } from "express-validator";
-import { AvailableUserRole } from "../utils/constants.js";
+import { AvailableUserRole, AvailableTaskStatus } from "../utils/constants.js";
 
 const userRegisterValidator = () => {
     return [
@@ -76,4 +76,74 @@ const addMemberToProjectValidator = () => {
 
     ]
 }
-export { userRegisterValidator, userRegistorValidator, loginUserValidator, changePasswordValidator, resetPasswordValidator, forgotPasswordValidator, createProjectValidator, addMemberToProjectValidator }
+
+const createTaskValidator = () => {
+    return [
+        body("title")
+            .trim()
+            .notEmpty()
+            .withMessage("Title is required"),
+        body("description")
+            .optional()
+            .trim(),
+        body("status")
+            .optional()
+            .isIn(AvailableTaskStatus)
+            .withMessage("Status is Invalid"),
+        body("assignedTo")
+            .optional()
+            .isMongoId()
+            .withMessage("Invalid assignedTo user id"),
+    ];
+};
+
+const updateTaskValidator = () => {
+    return [
+        body("title")
+            .optional()
+            .trim()
+            .notEmpty()
+            .withMessage("Title cannot be empty"),
+        body("description")
+            .optional()
+            .trim(),
+        body("status")
+            .optional()
+            .isIn(AvailableTaskStatus)
+            .withMessage("Status is Invalid"),
+        body("assignedTo")
+            .optional()
+            .isMongoId()
+            .withMessage("Invalid assignedTo user id"),
+    ];
+};
+
+const createSubTaskValidator = () => {
+    return [
+        body("title")
+            .trim()
+            .notEmpty()
+            .withMessage("Title is required"),
+    ];
+};
+
+const updateSubTaskValidator = () => {
+    return [
+        body("title")
+            .optional()
+            .trim()
+            .notEmpty()
+            .withMessage("Title cannot be empty"),
+        body("isCompleted")
+            .optional()
+            .isBoolean()
+            .withMessage("isCompleted must be a boolean"),
+    ];
+};
+
+export {
+    userRegisterValidator, userRegistorValidator, loginUserValidator, changePasswordValidator, resetPasswordValidator, forgotPasswordValidator, createProjectValidator, addMemberToProjectValidator, createTaskValidator,
+    updateTaskValidator,
+    createSubTaskValidator,
+    updateSubTaskValidator,
+}
