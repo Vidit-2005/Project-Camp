@@ -70,6 +70,25 @@ const forgortPassword = (username, url) => {
         }
     }
 }
+
+const projectInviteMail = (username, projectName, role, url) => {
+    return {
+        body: {
+            name: username,
+            intro: `You have been added to the project "${projectName}" as "${role}".`,
+            action: {
+                instruction: "Click the button below to view the project:",
+                button: {
+                    color: "#8d4541",
+                    text: "Open Project",
+                    link: url
+                }
+            },
+            outro: "Need help or have questions? Just reply to this mail, we'd love to help."
+        }
+    }
+}
+
 const forgotPassword = forgortPassword;
 
-export { mailVerification, forgotPassword, forgortPassword, sendEmail }
+export { mailVerification, forgotPassword, forgortPassword, sendEmail, projectInviteMail }

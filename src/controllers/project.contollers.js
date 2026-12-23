@@ -6,6 +6,7 @@ import { ApiResponse } from "../utils/api-response.js"
 import { asyncHandler } from "../utils/async-handler.js"
 import mongoose from "mongoose";
 import { AvailableUserRole, userRoleEnum } from "../utils/constants.js";
+import { projectInviteMail, sendEmail } from "../utils/mail.js";
 
 const getProject = asyncHandler(async (req, res) => {
     const project = await ProjectMember.aggregate([
@@ -199,6 +200,12 @@ const addProjectMembers = asyncHandler(async (req, res) => {
             upsert: true
         }
     )
+    const projectUrl = `${process.env.SERVER_URL}/api/v1/projects/${projectId}`
+    await sendEmail({
+        email: user.email,
+        subject: `You were added to ${project.name}`,
+        mailgenContent: projectInviteMail(user.username, project.name, role, projectUrl)
+    })
     return res.status(200).json(new ApiResponse(200, {}, "Project member added successfully"))
 })
 
