@@ -1,17 +1,10 @@
 $kind: http-request
 name: current-user
-url: http://localhost:3000/api/v1/auth/current-user
+url: http://localhost:3001/api/v1/auth/current-user
 method: GET
 headers:
   - key: Authorization
-    value: ""
+    value: Bearer {{accessToken}}
     disabled: true
-    description: ""
-body:
-  type: json
-  content: |-
-    {
-        "username":"motaaaa@google.com",
-        "password": "motaa123"
-    }
-order: 4500901327565767
+    description: Optional if accessToken cookie is set by login
+order: 4000

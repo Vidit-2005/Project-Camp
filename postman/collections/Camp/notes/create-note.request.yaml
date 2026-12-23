@@ -1,0 +1,16 @@
+$kind: http-request
+name: create-note
+url: http://localhost:3001/api/v1/notes/{{projectId}}
+method: POST
+headers:
+  - key: Authorization
+    value: Bearer {{accessToken}}
+    disabled: true
+    description: Optional if accessToken cookie is set by login
+body:
+  type: json
+  content: |-
+    {
+      "content": "Kickoff meeting notes for Demo Project."
+    }
+order: 1000

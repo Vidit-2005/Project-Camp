@@ -1,0 +1,17 @@
+$kind: http-request
+name: update-project
+url: http://localhost:3001/api/v1/projects/{{projectId}}
+method: PUT
+headers:
+  - key: Authorization
+    value: Bearer {{accessToken}}
+    disabled: true
+    description: Optional if accessToken cookie is set by login
+body:
+  type: json
+  content: |-
+    {
+      "name": "Demo Project Updated",
+      "description": "Updated description"
+    }
+order: 4000

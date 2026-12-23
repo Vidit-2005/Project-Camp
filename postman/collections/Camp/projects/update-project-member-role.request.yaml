@@ -1,0 +1,16 @@
+$kind: http-request
+name: update-project-member-role
+url: http://localhost:3001/api/v1/projects/{{projectId}}/members/{{memberUserId}}
+method: PUT
+headers:
+  - key: Authorization
+    value: Bearer {{accessToken}}
+    disabled: true
+    description: Optional if accessToken cookie is set by login
+body:
+  type: json
+  content: |-
+    {
+      "newRole": "project_admin"
+    }
+order: 7000

@@ -1,13 +1,13 @@
 $kind: http-request
-url: http://localhost:3000/api/v1/auth/login
+name: login
+url: http://localhost:3001/api/v1/auth/login
 method: POST
-headers:
-  Authorization: ""
 body:
   type: json
   content: |-
     {
-        "username":"motaaa",
-        "password": "Piddimota"
+      "email": "testuser@example.com",
+      "username": "testuser",
+      "password": "Password123!"
     }
-order: 3145862460971339
+order: 2000

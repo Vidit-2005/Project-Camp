@@ -1,0 +1,31 @@
+$kind: http-request
+name: update-task
+url: http://localhost:3001/api/v1/tasks/{{projectId}}/t/{{taskId}}
+method: PUT
+headers:
+  - key: Authorization
+    value: Bearer {{accessToken}}
+    disabled: true
+    description: Optional if accessToken cookie is set by login
+body:
+  type: formdata
+  content:
+    - type: text
+      key: title
+      value: Set up API tests (updated)
+    - type: text
+      key: description
+      value: Updated task description
+    - type: text
+      key: status
+      value: in_progress
+      description: todo | in_progress | done
+    - type: text
+      key: assignedTo
+      value: "{{userId}}"
+      disabled: true
+    - type: file
+      key: attachment
+      src: ""
+      disabled: true
+order: 4000

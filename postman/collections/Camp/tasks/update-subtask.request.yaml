@@ -1,0 +1,17 @@
+$kind: http-request
+name: update-subtask
+url: http://localhost:3001/api/v1/tasks/{{projectId}}/st/{{subTaskId}}
+method: PUT
+headers:
+  - key: Authorization
+    value: Bearer {{accessToken}}
+    disabled: true
+    description: Optional if accessToken cookie is set by login
+body:
+  type: json
+  content: |-
+    {
+      "title": "Test login endpoint",
+      "isCompleted": true
+    }
+order: 6000

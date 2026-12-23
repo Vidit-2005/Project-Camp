@@ -1,4 +1,5 @@
 $kind: http-request
-url: http://localhost:3000/api/v1/healthcheck/
+name: healthcheck
+url: http://localhost:3001/api/v1/healthcheck
 method: GET
-order: 1789210332196
+order: 1000

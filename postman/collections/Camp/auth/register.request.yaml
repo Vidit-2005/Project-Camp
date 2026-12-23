@@ -1,12 +1,14 @@
 $kind: http-request
-url: http://localhost:3000/api/v1/auth/register
+name: register
+url: http://localhost:3001/api/v1/auth/register
 method: POST
 body:
   type: json
   content: |-
     {
-        "email":"motaaaa@google.com",
-        "username":"motaaa",
-        "password": "motaa123"
+      "email": "testuser@example.com",
+      "username": "testuser",
+      "password": "Password123!",
+      "fullname": "Test User"
     }
-order: 1789634432672
+order: 1000

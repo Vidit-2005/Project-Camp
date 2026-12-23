@@ -1,0 +1,5 @@
+$kind: http-request
+name: root-ping
+url: http://localhost:3001/
+method: GET
+order: 2000

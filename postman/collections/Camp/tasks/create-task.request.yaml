@@ -1,0 +1,33 @@
+$kind: http-request
+name: create-task
+url: http://localhost:3001/api/v1/tasks/{{projectId}}
+method: POST
+headers:
+  - key: Authorization
+    value: Bearer {{accessToken}}
+    disabled: true
+    description: Optional if accessToken cookie is set by login
+body:
+  type: formdata
+  content:
+    - type: text
+      key: title
+      value: Set up API tests
+    - type: text
+      key: description
+      value: Verify all endpoints with Postman
+    - type: text
+      key: status
+      value: todo
+      description: todo | in_progress | done
+    - type: text
+      key: assignedTo
+      value: "{{userId}}"
+      disabled: true
+      description: Optional valid MongoDB ObjectId
+    - type: file
+      key: attachment
+      src: ""
+      disabled: true
+      description: Optional file attachment (up to 5 files)
+order: 1000
